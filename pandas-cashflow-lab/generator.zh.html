@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "generator.html", "en": "generator.en.html", "zh": "generator.zh.html", "ja": "generator.ja.html", "uz": "generator.uz.html", "ru": "generator.ru.html", "vi": "generator.vi.html"}, "cur": "zh", "auto": true, "key": "python_accounting_analyt_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的公司财务报表生成器 — 用 pandas 制作现金流量表</title>
+<meta name="description" content="输入学号即可生成你自己的虚构公司财务报表（资产负债表期初·期末、损益表），并输出为 CSV。同一学号每次都会得到相同的数字。">
+<meta name="author" content="安相善 (Ahn, Sang-Sun)，sangsun.ahn@gmail.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#ECF0EA;--sheet:#fff;--ink:#1C2620;--ink2:#55625A;--rule:#C6CFC7;--blue:#4472C4;--blue-edge:#2F5597;--amber:#D98E22;--good:#17633A;
+  --sans:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;--mono:"Nanum Gothic Coding",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans)}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+.top{font-size:.86rem;color:var(--ink2);margin:0 0 6px}.top a{color:inherit}
+h1{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.3;margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
+.lede{margin:0 0 20px;max-width:70ch}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:18px 20px;margin:0 0 18px}
+.card h2{font-size:1.05rem;margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input#sid{font:1.15rem var(--mono);padding:9px 14px;border:2px solid var(--ink);border-radius:8px;width:220px;letter-spacing:.06em}
+.btn{border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:8px;padding:8px 15px;cursor:pointer;font:600 .95rem var(--sans)}
+.btn.primary{background:var(--blue);border-color:var(--blue-edge);color:#fff}
+.btn:disabled{opacity:.35;cursor:default}
+.msg{font-size:.9rem;color:#A3271B;min-height:1.4em;margin:6px 0 0}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 14px}
+.info div{background:#F6F8F5;border:1px solid #DDE3DE;border-radius:10px;padding:8px 12px}
+.info small{display:block;color:var(--ink2);font-size:.78rem}.info b{font-size:1.05rem}
+.info .code b{font-family:var(--mono);color:var(--good);letter-spacing:.1em}
+.tables{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid #1A1A1A;padding:4px 9px;text-align:right;white-space:nowrap}
+th{background:#F1F4F1}td:first-child,th:first-child{text-align:left}
+tr.g0 td{background:#EEF3FC}tr.g1 td{background:#FDF1E4}tr.g2 td{background:#E9F6EE}
+tr.tot td{font-weight:700;background:#FFF6D6}
+.cap{font-size:.8rem;color:var(--ink2);margin:4px 0 0}
+pre.csv{background:#11201A;color:#DCEAE1;font:12.5px/1.5 var(--mono);padding:12px 14px;border-radius:8px;overflow:auto;max-height:260px;margin:10px 0 0}
+ol.how{margin:0;padding-left:22px}ol.how li{margin:4px 0}
+code{font-family:var(--mono);background:#F1F4F1;padding:0 4px;border-radius:4px}
+.note{font-size:.86rem;color:var(--ink2)}
+footer{margin-top:30px;font-size:.82rem;color:var(--ink2);border-top:1px solid var(--rule);padding-top:12px}
+footer a{color:inherit}
+@media (max-width:760px){.tables{grid-template-columns:1fr}}
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix --><!-- lab-kg:head -->
+<meta name="citation_title" content="我的公司财务报表生成器 — 用 pandas 制作现金流量表">
+<meta name="dc.title" content="我的公司财务报表生成器 — 用 pandas 制作现金流量表">
+<meta name="dc.date" content="2026-11-29">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="AI会计咨询实验室 — Python与会计数据分析">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="generator.html"><link rel="alternate" hreflang="en" href="generator.en.html"><link rel="alternate" hreflang="zh-CN" href="generator.zh.html"><link rel="alternate" hreflang="ja" href="generator.ja.html"><link rel="alternate" hreflang="uz" href="generator.uz.html"><link rel="alternate" hreflang="ru" href="generator.ru.html"><link rel="alternate" hreflang="vi" href="generator.vi.html"><link rel="alternate" hreflang="x-default" href="generator.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+  <p class="top"><a href="../index.html">P&amp;A 总部大楼</a> · <a href="index.html#cover">用 pandas 制作现金流量表</a> · 第5章实训准备</p>
+  <h1>我的公司财务报表生成器</h1>
+  <p class="lede">输入学号即可生成<b>你自己的虚构公司</b>财务报表。资产负债表（期初·期末）与损益表会合并在同一个 CSV 文件中；同一学号无论何时输入都会得到相同的数字。把这个文件上传到 Colab，即可制作现金流量表、财务比率与图表，并用生成式 AI 撰写分析报告。</p>
+
+  <section class="card">
+    <h2>1. 输入学号</h2>
+    <div class="row">
+      <input id="sid" inputmode="numeric" autocomplete="off" placeholder="例：20261234" aria-label="学号" maxlength="12">
+      <button class="btn primary" id="make" type="button">生成财务报表</button>
+    </div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+  </section>
+
+  <section class="card" id="out" hidden>
+    <h2>2. 我的公司</h2>
+    <div class="info">
+      <div><small>公司名称（虚构）</small><b id="o-name"></b></div>
+      <div><small>学号</small><b id="o-id"></b></div>
+      <div><small>单位</small><b>百万韩元</b></div>
+      <div class="code"><small>确认码（写入报告）</small><b id="o-code"></b></div>
+    </div>
+    <div class="tables">
+      <div><table id="t-bs"></table><p class="cap">资产负债表 · 期初 = 上期期末，期末 = 本期期末</p></div>
+      <div><table id="t-pl"></table><p class="cap">损益表 · 因为是一年期金额，在 CSV 中填入「期末」列。费用也以正数填写。</p></div>
+    </div>
+  </section>
+
+  <section class="card" id="dl" hidden>
+    <h2>3. 下载 CSV</h2>
+    <div class="row">
+      <button class="btn primary" id="down" type="button">下载 CSV</button>
+      <button class="btn" id="copy" type="button">复制 CSV 文字</button>
+      <span class="note" id="fname"></span>
+    </div>
+    <pre class="csv" id="csv"></pre>
+    <p class="note">文件名不要改。Colab 代码会寻找名为 <code>财务报表_*.csv</code> 的文件。保存时已确保用 Excel 打开也不会乱码。如果下载被阻止，请点「复制 CSV 文字」，粘贴到记事本后以相同文件名保存。</p>
+  </section>
+
+  <section class="card">
+    <h2>接下来要做的事</h2>
+    <ol class="how">
+      <li>在 Colab（colab.research.google.com）中新建笔记本，或打开书中的<a href="colab/pandas_cashflow_lab.ipynb">实训笔记本</a>。</li>
+      <li>把第 5 章 <a href="index.html#upload">upload 卡片</a>中的代码粘贴到单元格并运行 → 在「选择文件」中选择刚下载的 CSV。</li>
+      <li>依次把第 6–9 章卡片中的代码粘贴进去。若想一次完成，请使用<a href="index.html#all_in_one">用一个单元格完成</a>卡片。现金流量表、财务比率和图表会生成，并保存为 CSV。</li>
+      <li>把第 10 章<a href="index.html#ai_prompt">生成式 AI 提示词</a>卡片输出的文字原样粘贴到生成式 AI 的聊天窗口，即可得到分析报告。</li>
+    </ol>
+  </section>
+
+  <!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">汇集本页出现的概念、方法、生物对应、主张与开放问题。可搜索，点击条目查看邻接关系，并通过「查看讲解」返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">将知识索引连同出处下载为文件。用于Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV），以及合并多页（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "pandas-cashflow-lab__generator", "nodes": [{"id": "lab:concept/cash-flow-statement", "type": "Concept", "label": {"ko": "현금흐름표", "en": "statement of cash flows", "zh": "现金流量表"}, "page": "pandas-cashflow-lab__generator", "anchor": "#dl", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["acct"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "한 기간 동안 현금및현금성자산이 어디서 들어오고 어디로 나갔는지 영업·투자·재무 세 활동으로 나눠 보여 주는 재무제표.", "zh": "按期间显示现金及现金等价物从经营、投资、筹资三类活动流入与流出情况的财务报表。"}}, {"id": "lab:concept/income-statement", "type": "Concept", "label": {"ko": "손익계산서", "en": "income statement", "zh": "Income Statement"}, "page": "pandas-cashflow-lab__generator", "anchor": "#t-pl", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["acct"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "한 기간의 수익·비용·이익을 보여 주는 표.", "zh": "显示某一期间收入、费用、利润的表。"}}, {"id": "lab:concept/balance-sheet", "type": "Concept", "label": {"ko": "재무상태표", "en": "balance sheet", "zh": "Balance Sheet"}, "page": "pandas-cashflow-lab__generator", "anchor": "#t-bs", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["acct"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "한 시점의 자산·부채·자본 잔액을 보여 주는 표.", "zh": "显示某一时点资产、负债、资本余额的表。"}}, {"id": "lab:topic/cf-activities", "type": "Topic", "label": {"ko": "영업·투자·재무 활동", "en": "Operating, investing and financing activities", "zh": "经营、投资、筹资活动"}, "page": "pandas-cashflow-lab__generator", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["acct"], "match": []}, {"id": "lab:topic/income-statement", "type": "Topic", "label": {"ko": "포괄손익계산서", "en": "Statement of comprehensive income", "zh": "综合损益表"}, "page": "pandas-cashflow-lab__generator", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["acct"], "match": []}, {"id": "lab:topic/balance-sheet", "type": "Topic", "label": {"ko": "재무상태표", "en": "Statement of financial position", "zh": "Balance Sheet"}, "page": "pandas-cashflow-lab__generator", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["acct"], "match": []}], "edges": [{"s": "lab:concept/cash-flow-statement", "p": "lab:broader", "o": "lab:topic/cf-activities", "anchor": "#dl", "confidence": "medium"}, {"s": "lab:concept/income-statement", "p": "lab:broader", "o": "lab:topic/income-statement", "anchor": "#t-pl", "confidence": "medium"}, {"s": "lab:concept/balance-sheet", "p": "lab:broader", "o": "lab:topic/balance-sheet", "anchor": "#t-bs", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"내 회사 재무제표 생성기 — pandas 로 만드는 현금흐름표","schema:dateCreated":"2026-11-29","schema:version":"1.1","dct:isPartOf":"AI 회계 컨설팅 연구실 — 파이썬과 회계데이터 분석","schema:about":[{"@id":"lab:concept/cash-flow-statement"},{"@id":"lab:concept/income-statement"},{"@id":"lab:concept/balance-sheet"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/cash-flow-statement","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"현금흐름표","@language":"ko"},{"@value":"statement of cash flows","@language":"en"}],"skos:definition":[{"@value":"한 기간 동안 현금및현금성자산이 어디서 들어오고 어디로 나갔는지 영업·투자·재무 세 활동으로 나눠 보여 주는 재무제표.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"pandas-cashflow-lab__generator","lab:anchor":"#dl","lab:broader":[{"@id":"lab:topic/cf-activities"}],"skos:broader":[{"@id":"lab:topic/cf-activities"}]},{"@id":"lab:concept/income-statement","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손익계산서","@language":"ko"},{"@value":"income statement","@language":"en"}],"skos:definition":[{"@value":"한 기간의 수익·비용·이익을 보여 주는 표.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"pandas-cashflow-lab__generator","lab:anchor":"#t-pl","lab:broader":[{"@id":"lab:topic/income-statement"}],"skos:broader":[{"@id":"lab:topic/income-statement"}]},{"@id":"lab:concept/balance-sheet","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"재무상태표","@language":"ko"},{"@value":"balance sheet","@language":"en"}],"skos:definition":[{"@value":"한 시점의 자산·부채·자본 잔액을 보여 주는 표.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"pandas-cashflow-lab__generator","lab:anchor":"#t-bs","lab:broader":[{"@id":"lab:topic/balance-sheet"}],"skos:broader":[{"@id":"lab:topic/balance-sheet"}]},{"@id":"lab:topic/cf-activities","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"영업·투자·재무 활동","@language":"ko"},{"@value":"Operating, investing and financing activities","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"pandas-cashflow-lab__generator","lab:anchor":"#kg"},{"@id":"lab:topic/income-statement","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"포괄손익계산서","@language":"ko"},{"@value":"Statement of comprehensive income","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"pandas-cashflow-lab__generator","lab:anchor":"#kg"},{"@id":"lab:topic/balance-sheet","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"재무상태표","@language":"ko"},{"@value":"Statement of financial position","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"pandas-cashflow-lab__generator","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "我的公司财务报表生成器 — 用 pandas 制作现金流量表", "number": "02", "series": "AI会计咨询实验室 — Python与会计数据分析", "date": "2026-11-29", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/cash-flow-statement", "lab:concept/income-statement", "lab:concept/balance-sheet"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/python-accounting-analytics/pandas-cashflow-lab/generator.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "安相善 (2026). 我的公司财务报表生成器 — 用pandas制作现金流量表. AI会计咨询研究室 — Python与会计数据分析, v1.1.", "title_ko": "내 회사 재무제표 생성기 — pandas 로 만드는 현금흐름표", "series_ko": "AI 회계 컨설팅 연구실 — 파이썬과 회계데이터 분석", "suggestedCitation_ko": "안상선 (2026). 내 회사 재무제표 생성기 — pandas 로 만드는 현금흐름표. AI 회계 컨설팅 연구실 — 파이썬과 회계데이터 분석, v1.1.", "language": ["zh"], "translationOf": "generator.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+    制作 安相善 (Ahn, Sang-Sun) · sangsun.ahn@gmail.com · © 2026 All rights reserved.<br>
+    公司与数字为依学号生成的虚构资料，与真实公司无关。仅供教育用途，不构成会计·投资建议。教师可输入同一学号，重新核对学生的确认码与数字。
+  </footer>
+</div>
+
+<script id="gen">
+/* 학번 → 가상 회사 재무제표. 같은 학번은 언제나 같은 결과. 대차와 현금 항등식이 정확히 맞도록 정수로 만든다. */
+function hashStr(s){ var h=2166136261>>>0; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return h>>>0; }
+function mulberry32(a){ return function(){ a|=0; a=(a+0x6D2B79F5)|0; var t=Math.imul(a^(a>>>15),1|a); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; }; }
+function generate(id){
+  var r=mulberry32(hashStr("pcf-v1:"+id));
+  var U=function(a,b){ return a+(b-a)*r(); }, R=Math.round, pick=function(a){ return a[Math.floor(r()*a.length)]; };
+  var name="(株)"+pick(["韩光","青","新松","多温","好乐","河朗","街温","星光","陶淡","美尔","草绿","银河","罗来","巴勒"])+pick(["电子","食品","化学","物产","Pharma","Materials","Distribution","Machinery","Fashion","Furniture"]);
+  var S=U(800,3000);
+  var b={};
+  b.cash=R(S*U(.08,.18)); b.ar=R(S*U(.12,.22)); b.inv=R(S*U(.10,.20)); b.pre=R(S*U(.005,.02));
+  b.ppe=R(S*U(.45,.70)); b.acc=-R(b.ppe*U(.15,.35)); b.int=R(S*U(.05,.15));
+  var A0=b.cash+b.ar+b.inv+b.pre+b.ppe+b.acc+b.int;
+  b.ap=R(A0*U(.08,.16)); b.wag=R(A0*U(.01,.03)); b.debt=R(A0*U(.15,.50)); b.cap=R(A0*U(.15,.28)/10)*10;
+  b.re=A0-b.ap-b.wag-b.debt-b.cap;
+  var p={};
+  p.sales=R(A0*U(.8,1.8)); p.cogs=R(p.sales*U(.60,.80)); p.ins=R(p.sales*U(.005,.02)); p.wage=R(p.sales*U(.07,.15));
+  p.dep=R(b.ppe*U(.06,.11)); p.other=R(p.sales*U(.03,.09)); p.interest=Math.max(1,R(b.debt*U(.03,.06)));
+  var book=R(b.int*U(.10,.40)); p.gain=R(book*U(0,.35));
+  var ni=p.sales-p.cogs-p.ins-p.wage-p.dep-p.other-p.interest+p.gain;
+  var sc=pick(["ar","inv","collect","capex","plain"]);
+  var e={};
+  e.ar=R(b.ar*(1+(sc==="ar"?U(.35,.8):sc==="collect"?U(-.35,-.1):U(-.1,.25))));
+  e.inv=R(b.inv*(1+(sc==="inv"?U(.35,.8):U(-.15,.2))));
+  e.pre=R(b.pre*(1+U(-.4,.8))); e.ap=R(b.ap*(1+U(-.15,.3))); e.wag=R(b.wag*(1+U(-.3,.6)));
+  var capex=R(b.ppe*(sc==="capex"?U(.4,.8):U(.05,.3)));
+  e.ppe=b.ppe+capex; e.acc=b.acc-p.dep; e.int=b.int-book;
+  e.cap=r()<.25 ? b.cap+R(A0*U(.05,.15)/10)*10 : b.cap;
+  var div=ni>0 ? R(ni*U(0,.4)) : 0; e.re=b.re+ni-div;
+  var cfo=ni+p.dep-p.gain-(e.ar-b.ar)-(e.inv-b.inv)-(e.pre-b.pre)+(e.ap-b.ap)+(e.wag-b.wag);
+  var cfi=-capex+book+p.gain, cff0=(e.cap-b.cap)-div, base=b.cash+cfo+cfi+cff0;
+  var D=R(b.debt*U(-.3,.4)), minCash=R(A0*U(.04,.08));
+  if(b.debt+D<0) D=-b.debt;
+  if(base+D<minCash) D=minCash-base;
+  e.debt=b.debt+D; e.cash=base+D;
+  var bsRows=[["Balance Sheet","资产","Current","Cash",b.cash,e.cash],["Balance Sheet","资产","Current","应收账款",b.ar,e.ar],
+    ["Balance Sheet","资产","Current","Merchandise Inventory",b.inv,e.inv],["Balance Sheet","资产","Current","Prepaid Insurance",b.pre,e.pre],
+    ["Balance Sheet","资产","Non-current","Property, Plant & Equipment",b.ppe,e.ppe],["Balance Sheet","资产","Non-current","累计折旧",b.acc,e.acc],
+    ["Balance Sheet","资产","Non-current","Intangible Assets",b.int,e.int],["Balance Sheet","负债","Current","Accounts Payable",b.ap,e.ap],
+    ["Balance Sheet","负债","Current","Accrued Salaries",b.wag,e.wag],["Balance Sheet","负债","Non-current","Borrowings",b.debt,e.debt],
+    ["Balance Sheet","资本","资本","股本",b.cap,e.cap],["Balance Sheet","资本","资本","留存收益",b.re,e.re]];
+  var plRows=[["Income Statement","收入","经营","销售额","",p.sales],["Income Statement","费用","经营","销售成本","",p.cogs],
+    ["Income Statement","费用","经营","Insurance Expense","",p.ins],["Income Statement","费用","经营","Salaries","",p.wage],
+    ["Income Statement","费用","经营","折旧费用","",p.dep],["Income Statement","费用","经营","Other Operating Expenses","",p.other],
+    ["Income Statement","费用","Non-operating","利息费用","",p.interest],["Income Statement","收入","Non-operating","Gain on Disposal of Intangible Assets","",p.gain]];
+  var code=("000000"+(hashStr("chk:"+id+":"+e.cash+":"+p.sales+":"+ni)%16777216).toString(16).toUpperCase()).slice(-6);
+  return {id:id,name:name,code:code,rows:bsRows.concat(plRows),ni:ni,check:{assets0:A0,cash:[b.cash,e.cash],cfo:cfo,cfi:cfi,cff:cff0+D,div:div}};
+}
+function toCSV(g){
+  var head="Student ID, Company Name, Table, Category, Detail, Account, Opening, Closing";
+  return head+"\n"+g.rows.map(function(r){ return [g.id,g.name].concat(r).join(","); }).join("\n")+"\n";
+}
+</script>
+<script>
+(function(){
+  var $=function(i){ return document.getElementById(i); }, cur=null;
+  function fmt(v){ return v===""?"":Number(v).toLocaleString("ko-KR"); }
+  function table(el,head,rows,cls){
+    var h="<thead><tr>"+head.map(function(x){return "<th>"+x+"</th>";}).join("")+"</tr></thead><tbody>";
+    rows.forEach(function(r,i){ h+="<tr class=\""+(cls[i]||"")+"\">"+r.map(function(x){return "<td>"+x+"</td>";}).join("")+"</tr>"; });
+    el.innerHTML=h+"</tbody>";
+  }
+  function make(){
+    var id=$("sid").value.trim();
+    if(!/^[0-9A-Za-z]{4,12}$/.test(id)){ $("msg").textContent="Enter a 4–12 digit student ID (digits or letters and digits)."; return; }
+    $("msg").textContent=""; cur=generate(id);
+    $("o-name").textContent=cur.name; $("o-id").textContent=cur.id; $("o-code").textContent=cur.code;
+    var bs=cur.rows.slice(0,12), pl=cur.rows.slice(12), g={"자산":"g0","부채":"g1","자본":"g2"};
+    var sum=function(k,col){ return bs.filter(function(r){return r[1]===k;}).reduce(function(a,r){return a+r[col];},0); };
+    var bsRows=bs.map(function(r){ return [r[3]+" <small>("+r[2]+")</small>",fmt(r[4]),fmt(r[5])]; });
+    bsRows.push(["Total Assets",fmt(sum("资产",4)),fmt(sum("资产",5))]);
+    bsRows.push(["Total Liabilities and Equity",fmt(sum("负债",4)+sum("资本",4)),fmt(sum("负债",5)+sum("资本",5))]);
+    table($("t-bs"),["Account","Opening","Closing"],bsRows,bs.map(function(r){return g[r[1]];}).concat(["tot","tot"]));
+    var plRows=pl.map(function(r){ return [r[3]+" <small>("+r[1]+")</small>",fmt(r[5])]; });
+    plRows.push(["净利润",fmt(cur.ni)]);
+    table($("t-pl"),["Account","Amount"],plRows,pl.map(function(r){return r[1]==="收入"?"g2":"";}).concat(["tot"]));
+    $("csv").textContent=toCSV(cur); $("fname").textContent="financial_statements_"+cur.id+".csv";
+    $("out").hidden=false; $("dl").hidden=false;
+  }
+  $("make").addEventListener("click",make);
+  $("sid").addEventListener("keydown",function(e){ if(e.key==="Enter") make(); });
+  $("down").addEventListener("click",function(){
+    if(!cur) return;
+    var blob=new Blob(["﻿"+toCSV(cur)],{type:"text/csv;charset=utf-8"});
+    var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="financial_statements_"+cur.id+".csv";
+    document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500);
+  });
+  $("copy").addEventListener("click",function(){
+    if(!cur) return;
+    try{ navigator.clipboard.writeText(toCSV(cur)).then(function(){ $("msg").textContent="CSV text copied. Paste it into Notepad and save as financial_statements_"+cur.id+".csv."; $("msg").style.color="#17633A"; },
+      function(){ $("msg").textContent="Copying is blocked. Select the text below and copy it manually."; }); }catch(e){ $("msg").textContent="Copying is blocked. Select the text below and copy it manually."; }
+  });
+  try{ var q=(location.hash||"").slice(1); if(/^[0-9A-Za-z]{4,12}$/.test(q)){ $("sid").value=q; make(); } }catch(e){}
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="../kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
